@@ -1,4 +1,4 @@
-# YouTube Trending ETL (chạy local)
+# YouTube Trending ETL
 
 ## Mục tiêu
 Xây pipeline ETL phân tích video YouTube trending theo quốc gia và danh mục.
@@ -28,9 +28,3 @@ Kaggle `datasnaek/youtube-new`, dùng 3 region: CA, GB, US.
 nên không được SUM `views` qua các ngày.
 
 ## Kết quả
-(Điền số dòng sau khi chạy.)
-
-## Việc tiếp theo
-- [ ] Truy vấn phân tích bằng DuckDB
-- [ ] Bảng fact/dimension
-- [ ] Dashboard bằng Streamlit
