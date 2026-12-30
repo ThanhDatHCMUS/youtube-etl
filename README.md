@@ -71,10 +71,14 @@ python scripts/incremental.py         # load every file not yet processed
 
 ```mermaid
 flowchart LR
-    A[data/daily<br>one CSV per day] -->|incremental.py| B[data/incremental<br>Parquet by region / month]
-    A -->|warehouse.py| W[(warehouse.duckdb<br>fact, dim)]
-    A -.-> L[(etl_log<br>dead_etl)]
+    A[data/daily<br>one CSV per day] --> B[incremental.py<br>read and clean]
+    B --> C[upsert Parquet<br>data/incremental]
+    C --> D[warehouse.py<br>upsert the same batch]
+    D --> W[(warehouse.duckdb<br>fact, dim)]
+    B -.-> L[(etl_log<br>dead_etl)]
 ```
+
+A file is marked `SUCCESS` only after both writes finish.
 
 **Warehouse rules**
 
